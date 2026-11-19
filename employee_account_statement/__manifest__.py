@@ -1,12 +1,12 @@
 {
     "name": "Employee Account Statement",
-    "version": "19.0.1.0.4",
+    "version": "19.0.1.0.5",
     "category": "Accounting/Accounting",
     "summary": "Assign employees to journal items and print employee account statements",
     "description": """
 Employee Account Statement for Odoo 19
 ======================================
-* Employee field on Journal Items.
+* Employee field on Journal Items and on Invoice / Bill lines.
 * Employee lookup by name or Saudi National / IQAMA ID.
 * Employee Statement wizard under Accounting > Reporting.
 * Posted-entry opening balance, period activity, running balance and closing balance.
