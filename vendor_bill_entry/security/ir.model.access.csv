@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_move_vbe,account.move vendor bill entry,account.model_account_move,group_vendor_bill_entry,1,1,1,0
+access_account_move_line_vbe,account.move.line vendor bill entry,account.model_account_move_line,group_vendor_bill_entry,1,1,1,1
+access_account_journal_vbe,account.journal vendor bill entry,account.model_account_journal,group_vendor_bill_entry,1,0,0,0
+access_account_partial_reconcile_vbe,account.partial.reconcile vendor bill entry,account.model_account_partial_reconcile,group_vendor_bill_entry,1,0,0,0
+access_account_full_reconcile_vbe,account.full.reconcile vendor bill entry,account.model_account_full_reconcile,group_vendor_bill_entry,1,0,0,0
+access_account_cash_rounding_vbe,account.cash.rounding vendor bill entry,account.model_account_cash_rounding,group_vendor_bill_entry,1,0,0,0
+access_analytic_distribution_model_vbe,account.analytic.distribution.model vendor bill entry,analytic.model_account_analytic_distribution_model,group_vendor_bill_entry,1,0,0,0
