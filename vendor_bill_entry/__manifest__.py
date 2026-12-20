@@ -12,7 +12,7 @@ Adds the "Vendor Bill Entry" group. Its users:
 
 An accountant reviews and posts the drafts from the normal Accounting screens.
 """,
-    'author': 'Custom',
+    'author': "Fakhraddin A. Sa'ad",
     'license': 'LGPL-3',
     'category': 'Accounting/Accounting',
     'depends': ['account'],
