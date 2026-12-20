@@ -5,18 +5,22 @@ from odoo.exceptions import AccessError
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
+    def _vendor_bill_entry_restricted(self):
+        """True for users who have Vendor Bill Entry and no Invoicing role."""
+        user = self.env.user
+        return (
+            not self.env.su
+            and user.has_group('vendor_bill_entry.group_vendor_bill_entry')
+            and not user.has_group('account.group_account_invoice')
+        )
+
     def _vendor_bill_entry_check(self, action):
         """Block an action for users who only have the Vendor Bill Entry group.
 
         The buttons are already hidden for them (they need the Invoicing group),
         this guards every other route: server actions, imports, RPC calls.
         """
-        user = self.env.user
-        if (
-            not self.env.su
-            and user.has_group('vendor_bill_entry.group_vendor_bill_entry')
-            and not user.has_group('account.group_account_invoice')
-        ):
+        if self._vendor_bill_entry_restricted():
             raise AccessError(_(
                 "You are not allowed to %(action)s vendor bills. "
                 "Please ask Accounting to do it.",

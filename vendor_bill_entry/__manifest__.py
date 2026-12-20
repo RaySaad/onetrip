@@ -15,7 +15,7 @@ An accountant reviews and posts the drafts from the normal Accounting screens.
     'author': "Fakhraddin A. Sa'ad",
     'license': 'LGPL-3',
     'category': 'Accounting/Accounting',
-    'depends': ['account'],
+    'depends': ['account', 'purchase'],
     'data': [
         'security/security.xml',
         'security/ir.model.access.csv',
