@@ -1,6 +1,6 @@
 {
     'name': 'Vendor Bill Entry',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'Access group that can only create and edit its own draft vendor bills',
     'description': """
 Adds the "Vendor Bill Entry" group. Its users:

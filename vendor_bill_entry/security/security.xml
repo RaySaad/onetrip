@@ -13,70 +13,54 @@
         <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
     </record>
 
-    <!-- Bills: read own vendor bills (any state) -->
+    <!--
+        These rules are GLOBAL (no group), so they are combined with AND and
+        cannot be widened by other roles the user has (Purchase, Expenses,
+        Sales...), whose group rules would otherwise be combined with OR.
+        They only restrict users who have Vendor Bill Entry and no
+        Invoicing/Accounting role; everyone else gets [(1, '=', 1)].
+    -->
     <record id="rule_move_vendor_bill_entry_read" model="ir.rule">
         <field name="name">Vendor Bill Entry: read own vendor bills</field>
         <field name="model_id" ref="account.model_account_move"/>
-        <field name="groups" eval="[(4, ref('group_vendor_bill_entry'))]"/>
-        <field name="domain_force">[('move_type', '=', 'in_invoice'), ('create_uid', '=', user.id)]</field>
+        <field name="groups" eval="[(5, 0, 0)]"/>
+        <field name="domain_force">[(1, '=', 1)] if (user.has_group('account.group_account_invoice') or user.has_group('account.group_account_readonly') or not user.has_group('vendor_bill_entry.group_vendor_bill_entry')) else [('move_type', '=', 'in_invoice'), ('create_uid', '=', user.id)]</field>
         <field name="perm_read" eval="True"/>
         <field name="perm_write" eval="False"/>
         <field name="perm_create" eval="False"/>
         <field name="perm_unlink" eval="False"/>
     </record>
 
-    <!-- Bills: create and edit own vendor bills only while draft -->
     <record id="rule_move_vendor_bill_entry_write" model="ir.rule">
         <field name="name">Vendor Bill Entry: edit own draft vendor bills</field>
         <field name="model_id" ref="account.model_account_move"/>
-        <field name="groups" eval="[(4, ref('group_vendor_bill_entry'))]"/>
-        <field name="domain_force">[('move_type', '=', 'in_invoice'), ('create_uid', '=', user.id), ('state', '=', 'draft')]</field>
-        <field name="perm_read" eval="False"/>
-        <field name="perm_write" eval="True"/>
-        <field name="perm_create" eval="True"/>
-        <field name="perm_unlink" eval="False"/>
-    </record>
-
-    <!-- Bill lines: read lines of own vendor bills -->
-    <record id="rule_move_line_vendor_bill_entry_read" model="ir.rule">
-        <field name="name">Vendor Bill Entry: read lines of own vendor bills</field>
-        <field name="model_id" ref="account.model_account_move_line"/>
-        <field name="groups" eval="[(4, ref('group_vendor_bill_entry'))]"/>
-        <field name="domain_force">[('move_id.move_type', '=', 'in_invoice'), ('move_id.create_uid', '=', user.id)]</field>
-        <field name="perm_read" eval="True"/>
-        <field name="perm_write" eval="False"/>
-        <field name="perm_create" eval="False"/>
-        <field name="perm_unlink" eval="False"/>
-    </record>
-
-    <!-- Bill lines: add, edit and remove lines only while the bill is draft -->
-    <record id="rule_move_line_vendor_bill_entry_write" model="ir.rule">
-        <field name="name">Vendor Bill Entry: edit lines of own draft vendor bills</field>
-        <field name="model_id" ref="account.model_account_move_line"/>
-        <field name="groups" eval="[(4, ref('group_vendor_bill_entry'))]"/>
-        <field name="domain_force">[('move_id.move_type', '=', 'in_invoice'), ('move_id.create_uid', '=', user.id), ('move_id.state', '=', 'draft')]</field>
+        <field name="groups" eval="[(5, 0, 0)]"/>
+        <field name="domain_force">[(1, '=', 1)] if (user.has_group('account.group_account_invoice') or user.has_group('account.group_account_readonly') or not user.has_group('vendor_bill_entry.group_vendor_bill_entry')) else [('move_type', '=', 'in_invoice'), ('create_uid', '=', user.id), ('state', '=', 'draft')]</field>
         <field name="perm_read" eval="False"/>
         <field name="perm_write" eval="True"/>
         <field name="perm_create" eval="True"/>
         <field name="perm_unlink" eval="True"/>
     </record>
 
-    <!--
-        Group record rules are combined with OR across a user's groups. Without
-        these, someone who has both an Accounting role and this group would be
-        limited by the rules above. These keep full access for Invoicing users.
-    -->
-    <record id="rule_move_invoicing_all" model="ir.rule">
-        <field name="name">Vendor Bill Entry: Invoicing users keep access to all entries</field>
-        <field name="model_id" ref="account.model_account_move"/>
-        <field name="groups" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
-        <field name="domain_force">[(1, '=', 1)]</field>
+    <record id="rule_move_line_vendor_bill_entry_read" model="ir.rule">
+        <field name="name">Vendor Bill Entry: read lines of own vendor bills</field>
+        <field name="model_id" ref="account.model_account_move_line"/>
+        <field name="groups" eval="[(5, 0, 0)]"/>
+        <field name="domain_force">[(1, '=', 1)] if (user.has_group('account.group_account_invoice') or user.has_group('account.group_account_readonly') or not user.has_group('vendor_bill_entry.group_vendor_bill_entry')) else [('move_id.move_type', '=', 'in_invoice'), ('move_id.create_uid', '=', user.id)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
     </record>
 
-    <record id="rule_move_line_invoicing_all" model="ir.rule">
-        <field name="name">Vendor Bill Entry: Invoicing users keep access to all journal items</field>
+    <record id="rule_move_line_vendor_bill_entry_write" model="ir.rule">
+        <field name="name">Vendor Bill Entry: edit lines of own draft vendor bills</field>
         <field name="model_id" ref="account.model_account_move_line"/>
-        <field name="groups" eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly'))]"/>
-        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(5, 0, 0)]"/>
+        <field name="domain_force">[(1, '=', 1)] if (user.has_group('account.group_account_invoice') or user.has_group('account.group_account_readonly') or not user.has_group('vendor_bill_entry.group_vendor_bill_entry')) else [('move_id.move_type', '=', 'in_invoice'), ('move_id.create_uid', '=', user.id), ('move_id.state', '=', 'draft')]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
     </record>
 </odoo>
